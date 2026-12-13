@@ -80,7 +80,7 @@ SEO schema architecture remains in:
                 "Complete Guide to ToolXone PDF Tools",
 
             introduction:
-                "PDF files are part of everyday office work, education, business communication and document sharing. ToolXone currently offers Merge PDF, PDF to Image and Image to PDF.",
+                "PDF files are part of everyday office work, education, business communication and document sharing. ToolXone currently offers Merge PDF, Split PDF, PDF to Image and Image to PDF.",
 
             sections: [
 
@@ -90,7 +90,7 @@ SEO schema architecture remains in:
                         "What Are PDF Tools?",
 
                     content:
-                    "ToolXone's current PDF tools combine PDF documents, convert PDF pages into images and create PDF documents from supported images."
+                    "ToolXone's current PDF tools combine PDF documents, split or extract pages, convert PDF pages into images and create PDF documents from supported images."
 
                 },
 
@@ -110,7 +110,7 @@ SEO schema architecture remains in:
                         "Merge PDF Documents",
 
                     content:
-                        "Use Merge PDF to combine multiple supported PDF documents in the order you choose. Reorder files before merging them into one document."
+                        "Use Merge PDF to combine multiple supported PDF documents in the order you choose. Use Split PDF to create one file per page or extract selected page ranges."
 
                 },
 
@@ -120,7 +120,7 @@ SEO schema architecture remains in:
                         "Why Use ToolXone PDF Tools?",
 
                     content:
-                        "ToolXone brings PDF merging and PDF-to-image and image-to-PDF conversion together in one place."
+                        "ToolXone brings PDF merging and splitting, PDF-to-image conversion and image-to-PDF conversion together in one place."
 
                 },
 
@@ -130,7 +130,7 @@ SEO schema architecture remains in:
                         "PDF Tools for Everyday Work",
 
                     content:
-                        "Merge related documents, convert PDF pages into images for previews and sharing, or turn scans and photographs into PDFs."
+                        "Merge or split documents, convert PDF pages into images for previews and sharing, or turn scans and photographs into PDFs."
 
                 }
 
@@ -165,7 +165,7 @@ SEO schema architecture remains in:
                     "What are PDF tools?",
 
                 answer:
-                    "ToolXone currently provides Merge PDF, PDF to Image and Image to PDF."
+                    "ToolXone currently provides Merge PDF, Split PDF, PDF to Image and Image to PDF."
 
             },
 
@@ -215,7 +215,7 @@ SEO schema architecture remains in:
                     "What PDF tasks can ToolXone support?",
 
                 answer:
-                    "You can merge PDF files, convert PDF pages into JPG, PNG or WebP images, and convert supported images into PDF documents."
+                    "You can merge or split PDF files, extract selected pages, convert PDF pages into JPG, PNG or WebP images, and convert supported images into PDF documents."
 
             },
 
@@ -300,6 +300,22 @@ SEO schema architecture remains in:
 
             },
 
+            {
+
+                icon:
+                    "✂️",
+
+                title:
+                    "Split PDF",
+
+                description:
+                    "Split every page into a separate PDF or extract selected pages and ranges.",
+
+                url:
+                    "split-pdf.html"
+
+            },
+
         ]
 
     );
@@ -327,10 +343,10 @@ SEO schema architecture remains in:
                 "Free Online PDF Tools",
 
             subtitle:
-                "Merge PDFs and Convert Between PDFs and Images",
+                "Merge, Split and Convert PDF Files",
 
             description:
-                "Merge PDF documents in the order you choose, convert PDF pages to images and create PDFs from supported images.",
+                "Merge or split PDF documents, convert PDF pages to images and create PDFs from supported images.",
 
             badge:
                 "PDF TOOLS",
@@ -348,6 +364,8 @@ SEO schema architecture remains in:
 
                 "Merge PDF",
 
+                "Split PDF",
+
                 "PDF to Image",
                 "Image to PDF",
                 "JPG, PNG & WebP",
@@ -358,10 +376,10 @@ SEO schema architecture remains in:
             statistics: {
 
                 categories:
-                    "1 Conversion Category",
+                    "2 PDF Categories",
 
                 workflows:
-                "3 Available",
+                "4 Available",
 
                 availability:
                     "24/7",
@@ -388,7 +406,7 @@ SEO schema architecture remains in:
                         </strong>
 
                         <span>
-                            Merge PDF • PDF to Image • Image to PDF
+                Merge PDF • Split PDF • PDF to Image • Image to PDF
                         </span>
 
                     </div>
@@ -434,10 +452,10 @@ SEO schema architecture remains in:
                 "2026-08-22",
 
             title:
-                "Free Online PDF Tools - Merge, PDF to Image & Image to PDF | ToolXone",
+                "Free Online PDF Tools - Merge, Split & Convert PDF | ToolXone",
 
             description:
-                "Use ToolXone to merge PDFs in your chosen order, convert PDF pages to images, and convert JPG, PNG and WebP images to PDF documents.",
+                "Use ToolXone to merge or split PDF files, extract selected pages, convert PDF pages to images, and convert images to PDF.",
 
             keywords: [
 
@@ -716,6 +734,22 @@ SEO schema architecture remains in:
 
                 url:
                     "image-to-pdf.html"
+
+            },
+
+            {
+
+                icon:
+                    "✂️",
+
+                title:
+                    "Split PDF",
+
+                description:
+                    "Split every page or extract selected pages and ranges.",
+
+                url:
+                    "split-pdf.html"
 
             },
 
@@ -1132,6 +1166,22 @@ SEO schema architecture remains in:
 
             },
 
+            {
+
+                icon:
+                    "✂️",
+
+                title:
+                    "Split PDF",
+
+                description:
+                    "Split every page or extract selected pages and ranges.",
+
+                url:
+                    "split-pdf.html"
+
+            },
+
         ]
 
     );
@@ -1327,7 +1377,8 @@ preview: `
 
     window.ToolXoneContentRegistry.register("related", "merge-pdf", [
         { icon: "🖼️", title: "PDF to Image", description: "Convert PDF pages to JPG, PNG or WebP images.", url: "pdf-to-image.html" },
-        { icon: "📄", title: "Image to PDF", description: "Convert JPG, PNG and WebP images into PDF documents.", url: "image-to-pdf.html" }
+        { icon: "📄", title: "Image to PDF", description: "Convert JPG, PNG and WebP images into PDF documents.", url: "image-to-pdf.html" },
+        { icon: "✂️", title: "Split PDF", description: "Split every page or extract selected pages and ranges.", url: "split-pdf.html" }
     ]);
 
     window.ToolXoneContentRegistry.register("hero", "merge-pdf", {
@@ -1352,6 +1403,55 @@ preview: `
         description: "Combine multiple PDF files into one document online. Arrange files in order and merge them locally in your browser with ToolXone.",
         keywords: ["merge PDF", "combine PDF files", "join PDF", "merge PDF online", "PDF merger", "reorder PDFs"],
         canonical: "https://www.toolxone.com/merge-pdf.html", robots: "index,follow", author: "ToolXone"
+    });
+
+    window.ToolXoneContentRegistry.register("articles", "split-pdf", {
+        title: "How to Split PDF Pages",
+        introduction: "Use ToolXone Split PDF to create a separate PDF for each page or extract page numbers and ranges as individual files. Select one PDF, choose a mode, review the requested outputs, then download the files or create a ZIP archive.",
+        sections: [
+            { heading: "Split Every Page", content: "Split Every Page creates one single-page PDF for each page in the source document, in its original order. Individual downloads are available, and a ZIP archive collects the results in one download." },
+            { heading: "Extract Page Numbers and Ranges", content: "Enter selections such as 1, 3-5, 8. Each page number or range becomes a separate PDF. Range endpoints are included, pages inside each output follow their original document order, and overlapping or invalid selections are rejected." },
+            { heading: "Limits and Unsupported PDFs", content: "The starting limits are 50 MiB for the source PDF, 300 pages, 20 extracted groups, and 200 MiB for generated outputs. Browser memory and performance vary, so files within these limits may still fail. Encrypted, password-protected, malformed, or unsupported PDFs cannot be processed by this version." }
+        ]
+    });
+
+    window.ToolXoneContentRegistry.register("faq", "split-pdf", [
+        { question: "How do I split every page into a separate PDF?", answer: "Choose one valid PDF and select Split Every Page. The tool creates one single-page PDF for each page, in the original order, then provides individual downloads and a ZIP option." },
+        { question: "How do I extract selected PDF pages?", answer: "Enter page numbers or inclusive ranges separated by commas, such as 1, 3-5, 8. Each entered page or range becomes a separate PDF." },
+        { question: "Can I extract multiple page ranges at once?", answer: "Yes. Enter up to 20 comma-separated page numbers or ranges. Each group becomes its own PDF, and groups are produced in the order entered." },
+        { question: "What are the Split PDF limits?", answer: "The starting limits are a 50 MiB source PDF, 300 pages, 20 extracted groups, and 200 MiB of generated outputs. Browser memory and performance vary, so some complex files may still fail within these limits." },
+        { question: "Are my PDF contents uploaded?", answer: "The selected PDF contents are processed in this browser and are not uploaded to ToolXone for splitting. The page loads PDF libraries from CDNs and may make separate requests for site functions such as analytics or advertising." },
+        { question: "Can I split a password-protected PDF?", answer: "No. Encrypted or password-protected PDFs are not supported. This tool does not attempt to bypass document protection." }
+    ]);
+
+    window.ToolXoneContentRegistry.register("related", "split-pdf", [
+        { icon: "📑", title: "Merge PDF", description: "Combine PDF documents in the order you choose.", url: "merge-pdf.html" },
+        { icon: "🖼️", title: "PDF to Image", description: "Convert PDF pages to JPG, PNG or WebP images.", url: "pdf-to-image.html" },
+        { icon: "📄", title: "Image to PDF", description: "Convert JPG, PNG and WebP images into PDF documents.", url: "image-to-pdf.html" }
+    ]);
+
+    window.ToolXoneContentRegistry.register("hero", "split-pdf", {
+        title: "Split PDF Files",
+        subtitle: "Separate Pages or Extract Page Ranges",
+        description: "Create a separate PDF for every page or extract the page groups you choose in your browser.",
+        badge: "PDF ORGANIZER", category: "PDF Tools", difficulty: "Easy", icon: "✂️",
+        highlights: ["Split Every Page", "Extract Page Ranges", "Individual and ZIP Downloads", "Browser Processing"],
+        statistics: { functions: "2", accuracy: "Page-checked", availability: "24/7", price: "Free" },
+        preview: {
+            image: {
+                src: "images/split-pdf.png",
+                alt: "PDF pages separated into individual documents"
+            }
+        },
+        cta: { primary: "Choose PDF", secondary: "Learn More" }
+    });
+
+    window.ToolXoneContentRegistry.register("metadata", "split-pdf", {
+        lastUpdated: "2026-12-12",
+        title: "Split PDF Files Online | ToolXone",
+        description: "Split every PDF page into a separate file or extract selected pages and ranges in your browser with ToolXone Split PDF.",
+        keywords: ["split PDF", "extract PDF pages", "split PDF pages", "PDF page extractor", "split PDF online"],
+        canonical: "https://www.toolxone.com/split-pdf.html", robots: "index,follow", author: "ToolXone"
     });
 
 

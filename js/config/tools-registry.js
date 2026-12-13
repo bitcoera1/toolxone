@@ -936,6 +936,23 @@ const ToolXoneToolsRegistry = [
         featured: true,
         newest: true,
         active: true
+    },
+
+    {
+        id: "split-pdf",
+        name: "Split PDF",
+        slug: "split-pdf",
+        type: "pdf",
+        category: "pdf",
+        categoryId: "pdf",
+        statisticsCategory: "pdf",
+        icon: "✂️",
+        url: "split-pdf.html",
+        aliases: ["split pdf", "extract pdf pages", "split pdf pages", "extract pages", "split-pdf"],
+        related: ["merge-pdf", "pdf-to-image", "image-to-pdf"],
+        featured: true,
+        newest: true,
+        active: true
     }
 
 ];

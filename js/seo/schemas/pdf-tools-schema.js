@@ -23,10 +23,10 @@ version:"1.0.0",
     basic: {
 
         title:
-            "PDF Tools – Merge, PDF to Image & Image to PDF | ToolXone",
+            "PDF Tools – Merge, Split & Convert PDF | ToolXone",
 
         description:
-            "Use ToolXone's free online PDF Tools to merge PDFs, convert PDF pages to images and convert images to PDF documents.",
+            "Use ToolXone's free online PDF tools to merge and split PDFs, extract pages, convert PDF pages to images, and create PDFs from images.",
 
         keywords: [
 
@@ -57,6 +57,10 @@ version:"1.0.0",
             "document tools",
 
             "merge PDF",
+
+            "split PDF",
+
+            "extract PDF pages",
 
             "combine PDF files",
 
@@ -100,10 +104,10 @@ version:"1.0.0",
     openGraph: {
 
         title:
-                "PDF Tools – Merge and Convert PDFs Online | ToolXone",
+                "PDF Tools – Merge, Split and Convert PDFs Online | ToolXone",
 
         description:
-                "Merge PDF files, convert PDF pages to images and create PDFs from supported images with ToolXone.",
+                "Merge or split PDF files, extract selected pages, convert PDF pages to images and create PDFs from supported images with ToolXone.",
 
         type:
             "website",
@@ -140,10 +144,10 @@ version:"1.0.0",
             "@ToolXone",
 
         title:
-                "PDF Tools - Merge and Convert PDFs | ToolXone",
+                "PDF Tools - Merge, Split and Convert PDFs | ToolXone",
 
         description:
-                "Merge PDFs, convert PDF pages to images, or turn supported images into PDF documents with ToolXone.",
+                "Merge or split PDFs, extract page ranges, convert PDF pages to images, or turn supported images into PDFs with ToolXone.",
 
         image:
             "https://www.toolxone.com/images/toolxone-logo.jpg",
@@ -186,7 +190,7 @@ version:"1.0.0",
                 "https://www.toolxone.com/pdf-tools.html",
 
             description:
-                "A collection of practical online PDF tools for merging PDFs and converting between PDF documents and images."
+                "A collection of practical online PDF tools for merging and splitting PDFs and converting between PDF documents and images."
 
         },
 
@@ -224,79 +228,10 @@ version:"1.0.0",
 
         ],
 
-        faq: [
-
-        {
-
-                question:
-                    "What are PDF tools?",
-
-                answer:
-                    "ToolXone currently provides Merge PDF, PDF to Image and Image to PDF."
-
-            },
-
-            {
-
-                question:
-                    "Can I merge multiple PDF files?",
-
-                answer:
-                    "Yes. ToolXone Merge PDF combines at least two valid PDFs in the order you choose."
-
-            },
-
-            {
-
-                question:
-                    "Are ToolXone PDF tools free?",
-
-                answer:
-                        "Yes. ToolXone's current PDF tools are available free to use online, with simple workflows designed for everyday PDF conversion tasks."
-
-            },
-
-            {
-
-                question:
-                    "Can I convert PDF files to images?",
-
-                answer:
-                    "Yes. ToolXone's PDF to Image workflow is designed to convert PDF pages into image formats such as JPG, PNG and WebP."
-
-            },
-
-            {
-
-                question:
-                    "Can I convert images into PDF files?",
-
-                answer:
-                    "Yes. ToolXone's Image to PDF workflow supports common image formats including JPG, PNG and WebP."
-
-            },
-
-            {
-
-                question:
-                    "What PDF tasks can ToolXone support?",
-
-                answer:
-                    "You can convert PDF pages into JPG, PNG or WebP images, and convert JPG, PNG or WebP images into PDF documents."
-
-            },
-
-            {
-
-                question:
-                    "Can I use ToolXone PDF tools on mobile devices?",
-
-                answer:
-                    "ToolXone's online tools are designed with responsive interfaces so supported workflows can be accessed from modern desktop and mobile web browsers."
-
-            }
-
-        ]
+        get faq() {
+            const entries = window.ToolXoneContentRegistry && window.ToolXoneContentRegistry.get("faq", "pdf-tools");
+            return Array.isArray(entries) ? entries : [];
+        }
 
     }
 

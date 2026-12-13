@@ -54,13 +54,13 @@ test('Strict UTF-8 round trip rejects malformed bytes and retains valid BOM/unic
 test('--check is zero-write for fresh and stale synthetic views',()=>{
  const plan=g.prepare(),fresh=new Map(plan.map(p=>[p.file,p.after]));let writes=0;
  const view=file=>fresh.has(file)?fresh.get(file):read(file);
- assert.deepEqual(g.run(['--check'],{read:view,write(){writes++;}}),{checked:27,changed:0});
+ assert.deepEqual(g.run(['--check'],{read:view,write(){writes++;}}),{checked:29,changed:0});
  const p=plan[0],r=g.region(p.after,p);fresh.set(p.file,p.after.slice(0,r.start)+p.after.slice(r.end));
  assert.throws(()=>g.run(['--check'],{read:view,write(){writes++;}}),/Stale/);
  assert.equal(writes,0);
 });
 test('Any invalid page prevents all generation writes',()=>{
- const bad=g.MANIFEST.at(-1);let writes=0;
+ const bad=g.MANIFEST.find(entry=>entry.file==='pdf-tools.html');let writes=0;
  assert.throws(()=>g.run([],{read:file=>file===bad.file?read(file)+'\n':read(file),write(){writes++;}}),/Mixed/);
  assert.equal(writes,0);
 });
@@ -107,8 +107,8 @@ test('EMI main and Loan/Mortgage formula blocks retain exact existing markup',()
  ];
  for(const [key,block] of expected){const html=runtime.render(key);assert.equal(g.validateOutput(html),html);assert.ok(html.includes(block),key+' unchanged formula block');}
 });
-test('All 27 registered articles pass the unchanged structural validator',()=>{
- const runtime=g.loadRuntime(),keys=runtime.registry.list('articles');assert.equal(keys.length,27);
+test('All 29 registered articles pass the unchanged structural validator',()=>{
+ const runtime=g.loadRuntime(),keys=runtime.registry.list('articles');assert.equal(keys.length,29);
  assert.deepEqual(Array.from(keys).sort(),g.MANIFEST.map(e=>e.key).sort());
  for(const key of keys){const target={innerHTML:'',classList:{add(){}}};
   assert.equal(runtime.context.ToolXoneArticleRenderer.renderArticle(target,runtime.registry.get('articles',key)),true);
@@ -145,7 +145,9 @@ const EXPECTED_MANIFEST=Object.freeze([
  ['weight-converter.html','weight-converter','#financeInfo'],
  ['pdf-tools.html','pdf-tools','#pdfInfo'],
  ['pdf-to-image.html','pdf-to-image','#pdfInfo'],
- ['image-to-pdf.html','image-to-pdf','#pdfInfo']
+ ['image-to-pdf.html','image-to-pdf','#pdfInfo'],
+ ['merge-pdf.html','merge-pdf','#pdfInfo'],
+ ['split-pdf.html','split-pdf','#pdfInfo']
 ].map(([file,key,selector])=>Object.freeze({file,key,selector})));
 const EXPECTED_DATA_FILES=[
  'js/content/content-data-age.js','js/content/content-data-basic.js',
@@ -196,11 +198,11 @@ function articleHeadingSection(html,heading){
 function orderedText(html,values){const text=visibleArticle(html);let at=0;
  for(const value of values){const next=text.indexOf(value,at);assert.ok(next>=at,value);at=next+value.length;}}
 
-test('Frozen exact 27 file/key/selector triples and independent registry parity',()=>{
- assert.equal(EXPECTED_MANIFEST.length,27);
+test('Frozen exact 29 file/key/selector triples and independent registry parity',()=>{
+ assert.equal(EXPECTED_MANIFEST.length,29);
  assert.deepEqual(g.MANIFEST,EXPECTED_MANIFEST);
- assert.equal(new Set(EXPECTED_MANIFEST.map(e=>e.file)).size,27);
- assert.equal(new Set(EXPECTED_MANIFEST.map(e=>e.key)).size,27);
+ assert.equal(new Set(EXPECTED_MANIFEST.map(e=>e.file)).size,29);
+ assert.equal(new Set(EXPECTED_MANIFEST.map(e=>e.key)).size,29);
  const app=independentHarness();
  assert.deepEqual(Array.from(app.registry.list('articles')).sort(),EXPECTED_MANIFEST.map(e=>e.key).sort());
 });
@@ -278,9 +280,9 @@ for(const [name,change] of mappingCases)test('Invalid mapping rejected before so
  assert.throws(()=>g.prepare({manifest,read(){reads++;throw new Error('Unexpected read');}}),/Invalid\/duplicate/);
  assert.equal(reads,0);
 });
-for(const count of [26,28])test('Wrong manifest count rejected: '+count,()=>{
- const manifest=count===26?EXPECTED_MANIFEST.slice(0,26):[...EXPECTED_MANIFEST,EXPECTED_MANIFEST[0]];
- assert.throws(()=>g.validateManifest(manifest),/exactly 27/);
+for(const count of [28,30])test('Wrong manifest count rejected: '+count,()=>{
+ const manifest=count===28?EXPECTED_MANIFEST.slice(0,28):[...EXPECTED_MANIFEST,EXPECTED_MANIFEST[0]];
+ assert.throws(()=>g.validateManifest(manifest),/exactly 29/);
 });
 test('Missing approved page prevents all writes',()=>{
  let writes=0;

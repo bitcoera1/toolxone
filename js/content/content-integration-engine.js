@@ -176,6 +176,16 @@
 
             },
 
+            "split-pdf": {
+
+                article: "#pdfInfo",
+
+                faq: "#pdfFAQ",
+
+                related: "#relatedTools"
+
+            },
+
             "bmr-calculator": {
 
     article: "#financeInfo",

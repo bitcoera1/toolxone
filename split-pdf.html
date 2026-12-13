@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Split PDF Files Online | ToolXone</title>
+<meta name="description" content="Split a PDF into single-page files or extract selected pages and ranges in your browser with ToolXone Split PDF.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="ToolXone">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://www.toolxone.com/split-pdf.html">
+<meta property="og:title" content="Split PDF Files Online | ToolXone">
+<meta property="og:description" content="Split every page or extract selected PDF pages and ranges in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolxone.com/split-pdf.html">
+<meta property="og:image" content="https://www.toolxone.com/images/toolxone-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Split PDF Files Online | ToolXone">
+<meta name="twitter:description" content="Create separate PDFs from every page or selected page ranges.">
+<meta name="twitter:image" content="https://www.toolxone.com/images/toolxone-logo.jpg">
+<link rel="icon" type="image/png" href="images/toolxone-favicon.png">
+<link rel="stylesheet" href="css/tools.css">
+<link rel="stylesheet" href="css/pdf/pdf-components.css">
+<link rel="stylesheet" href="css/pdf/pdf-workspace.css">
+<link rel="stylesheet" href="css/pdf/split-pdf.css">
+<link rel="stylesheet" href="css/tool-hero.css">
+<link rel="stylesheet" href="css/tool-article.css">
+<link rel="stylesheet" href="css/tool-faq.css">
+<link rel="stylesheet" href="css/tool-related.css">
+<link rel="stylesheet" href="css/tool-reviews.css">
+<link rel="stylesheet" href="css/tool-feedback.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3609883417414465" crossorigin="anonymous"></script>
+</head>
+<body data-tool="split-pdf" data-category="pdf">
+<header class="site-header">
+    <img src="images/toolxone-logo.jpg" alt="ToolXone Logo" class="site-logo">
+    <p>Free Online Calculators, Converters &amp; Utility Tools</p><p>Fast • Accurate • Free</p>
+</header>
+<div id="navbar"></div>
+<section id="toolHero" class="tx-hero-section"></section>
+<main class="split-pdf-page">
+    <header class="split-pdf-intro">
+        <span class="split-pdf-badge">🗂️ PDF ORGANIZER</span>
+        <h1>Split PDF Files</h1>
+        <p>Separate every page into its own PDF or extract the page groups you choose. Your document is processed in this browser.</p>
+    </header>
+
+    <section class="split-pdf-workspace" aria-label="Split PDF workspace">
+        <div class="split-pdf-operations">
+            <h2>Choose a PDF</h2>
+            <p id="splitPdfLimits" class="split-pdf-limits">Limits: 1 PDF · 50 MiB · 300 pages<br>20 groups · 200 MiB total output</p>
+            <div id="splitPdfDrop" class="split-pdf-drop" role="region" aria-label="PDF upload area">
+                <span aria-hidden="true" class="split-pdf-upload-icon">📄</span>
+                <p>Drag and drop one PDF here</p>
+                <p class="split-pdf-or">or</p>
+                <button id="splitPdfBrowse" class="split-pdf-button split-pdf-secondary" type="button">Choose PDF</button>
+                <input id="splitPdfInput" type="file" accept="application/pdf,.pdf" hidden aria-describedby="splitPdfLimits">
+            </div>
+            <p id="splitPdfStatus" class="split-pdf-status" role="status" aria-live="polite">Choose a PDF to begin.</p>
+            <p id="splitPdfErrors" class="split-pdf-errors" role="alert" aria-live="assertive" hidden></p>
+
+            <section class="split-pdf-selection" aria-labelledby="splitPdfSelectionHeading">
+                <h2 id="splitPdfSelectionHeading">Extract selected pages</h2>
+                <label for="splitPdfSelection">Page numbers and ranges</label>
+                <input id="splitPdfSelection" type="text" inputmode="text" autocomplete="off" placeholder="Example: 1, 3-5, 8" aria-describedby="splitPdfSelectionHelp splitPdfSelectionSummary">
+                <p id="splitPdfSelectionHelp">Enter comma-separated page numbers or ranges (for example, 1, 3-5). Each item creates a separate PDF.</p>
+                <div id="splitPdfSelectionSummary" class="split-pdf-selection-summary" aria-live="polite"></div>
+            </section>
+
+            <div class="split-pdf-actions">
+                <button id="splitPdfSplitAll" class="split-pdf-button split-pdf-primary" type="button" disabled>Split Every Page</button>
+                <button id="splitPdfExtract" class="split-pdf-button split-pdf-secondary" type="button" disabled>Extract Selected Pages</button>
+                <button id="splitPdfClear" class="split-pdf-button split-pdf-secondary" type="button" disabled>Clear PDF</button>
+            </div>
+
+            <section id="splitPdfProcessing" class="split-pdf-processing" aria-live="polite" hidden>
+                <h3 id="splitPdfProgressTitle">Preparing PDFs</h3>
+                <p id="splitPdfProgressMessage">Starting sequential page extraction.</p>
+                <progress id="splitPdfProgress" max="100" aria-label="PDF processing progress"></progress>
+                <button id="splitPdfCancel" class="split-pdf-button split-pdf-secondary" type="button" hidden>Cancel safely</button>
+            </section>
+        </div>
+
+        <section class="split-pdf-document" aria-labelledby="splitPdfDocumentHeading">
+            <h2 id="splitPdfDocumentHeading">Selected document</h2>
+            <div class="split-pdf-document-card">
+                <div id="splitPdfPreview" class="split-pdf-preview" role="img" aria-label="First page PDF preview">A first-page preview will appear here when available.</div>
+                <div class="split-pdf-document-info">
+                    <strong id="splitPdfFile">No PDF selected</strong>
+                    <span id="splitPdfPageCount">Page count unavailable</span>
+                </div>
+            </div>
+            <section id="splitPdfResults" class="split-pdf-results" aria-labelledby="splitPdfResultsHeading" aria-live="polite" hidden>
+                <h2 id="splitPdfResultsHeading" tabindex="-1">Your split PDFs are ready</h2>
+                <p>Each output was reopened and checked after creation. Download files individually or together.</p>
+                <button id="splitPdfZip" class="split-pdf-button split-pdf-primary" type="button" hidden>Download all as ZIP</button>
+                <ul id="splitPdfOutputList" class="split-pdf-output-list" aria-label="Generated PDF files"></ul>
+            </section>
+        </section>
+    </section>
+
+    <aside class="split-pdf-privacy">
+        <h2>Browser-based document processing</h2>
+        <p>Your selected PDF contents are processed in this browser and are not uploaded to ToolXone for splitting. The page loads PDF libraries from CDNs and may make separate requests for site functions such as analytics or advertising.</p>
+    </aside>
+</main>
+
+<section id="relatedTools" class="tool-related"></section>
+<section id="pdfInfo" class="tool-article" tabindex="-1"><!-- TOOLXONE:STATIC-ARTICLE:START split-pdf -->
+
+    <section class="tool-article">
+
+    <h1>How to Split PDF Pages</h1>
+<p>Use ToolXone Split PDF to create a separate PDF for each page or extract page numbers and ranges as individual files. Select one PDF, choose a mode, review the requested outputs, then download the files or create a ZIP archive.</p>
+<h2>Split Every Page</h2>
+<p>Split Every Page creates one single-page PDF for each page in the source document, in its original order. Individual downloads are available, and a ZIP archive collects the results in one download.</p>
+<h2>Extract Page Numbers and Ranges</h2>
+<p>Enter selections such as 1, 3-5, 8. Each page number or range becomes a separate PDF. Range endpoints are included, pages inside each output follow their original document order, and overlapping or invalid selections are rejected.</p>
+<h2>Limits and Unsupported PDFs</h2>
+<p>The starting limits are 50 MiB for the source PDF, 300 pages, 20 extracted groups, and 200 MiB for generated outputs. Browser memory and performance vary, so files within these limits may still fail. Encrypted, password-protected, malformed, or unsupported PDFs cannot be processed by this version.</p>
+
+
+    </section>
+
+    <!-- TOOLXONE:STATIC-ARTICLE:END split-pdf --></section>
+<section id="pdfFAQ" class="tool-faq"></section>
+<section id="tool-reviews"></section>
+<section id="pdfFeedback"></section>
+<footer id="siteFooter"></footer>
+
+<script src="js/config.js"></script><script src="js/navbar.js"></script><script src="js/theme.js"></script><script src="js/search.js"></script><script src="js/tool-cards.js"></script><script src="js/tools.js"></script>
+<script src="js/backend/backend-config.js"></script><script src="js/backend/api-client.js"></script><script src="js/backend/statistics-api.js"></script><script src="js/backend/statistics-service.js"></script><script src="js/backend/analytics-api.js"></script><script src="js/backend/feedback-api.js"></script><script src="js/backend/tool-usage-api.js"></script><script src="js/backend/backend.js"></script>
+<script src="js/finance-components.js"></script><script src="js/config/tools-registry.js"></script>
+<script src="js/seo/schema-registry.js"></script><script src="js/seo/schemas/split-pdf-schema.js"></script><script src="js/seo/schema-engine.js"></script><script src="js/seo/meta-registry.js"></script><script src="js/seo/meta-engine.js"></script><script src="js/seo/seo-platform.js"></script>
+<script src="js/content/content-registry.js"></script><script src="js/content/article-loader.js"></script><script src="js/content/article-renderer.js"></script><script src="js/content/faq-loader.js"></script><script src="js/content/faq-renderer.js"></script><script src="js/content/related-loader.js"></script><script src="js/content/related-renderer.js"></script><script src="js/content/metadata-loader.js"></script><script src="js/content/metadata-renderer.js"></script><script src="js/content/hero-loader.js"></script><script src="js/content/hero-renderer.js"></script><script src="js/content/content-platform.js"></script><script src="js/content/content-data-pdf.js"></script><script src="js/content/content-integration-engine.js"></script>
+<script src="js/pdf/pdf-category-config.js"></script><script src="js/pdf/pdf-registry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="js/pdf/split-pdf-zip.js"></script><script src="js/pdf/split-pdf.js"></script>
+<script>
+(function () {
+    "use strict";
+    if (window.ToolXoneHeroRenderer) ToolXoneHeroRenderer.render("split-pdf");
+    if (typeof renderToolReviews === "function") renderToolReviews("tool-reviews", "Split PDF");
+    if (typeof renderFinanceFeedback === "function") renderFinanceFeedback("pdfFeedback", "Split PDF");
+    if (window.ToolXoneSchemaRegistry && window.ToolXoneSchema) {
+        const pageSchema = ToolXoneSchemaRegistry.get("SplitPDF");
+        if (pageSchema) {
+            ToolXoneSchema.render(pageSchema.schema);
+            if (window.ToolXoneMeta) ToolXoneMeta.render(pageSchema.meta);
+        }
+    }
+})();
+</script>
+<script src="js/footer.js"></script><script src="js/app.js"></script>
+<script>(function(s){s.dataset.zone='12256017',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</body>
+</html>

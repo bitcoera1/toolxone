@@ -58,10 +58,10 @@ This configuration must NOT contain:
             "📄",
 
             description:
-            "Online tools to merge PDFs, convert PDF pages to images, and convert images to PDF documents.",
+            "Online tools to merge and split PDFs, convert PDF pages to images, and convert images to PDF documents.",
 
         shortDescription:
-            "Merge PDF files and convert between PDFs and images online.",
+            "Merge and split PDF files, and convert between PDFs and images online.",
 
         theme:
             "pdf",
@@ -79,10 +79,10 @@ This configuration must NOT contain:
     const seo = {
 
         title:
-            "Free Online PDF Tools - Merge, Convert PDF & Images | ToolXone",
+            "Free Online PDF Tools - Merge, Split & Convert | ToolXone",
 
         description:
-            "Use ToolXone's free online tools to merge PDF files, convert PDF pages to images, and create PDFs from images.",
+            "Use ToolXone's free online tools to merge and split PDF files, extract pages, convert PDF pages to images, and create PDFs from images.",
 
         keywords: [
 
@@ -103,6 +103,10 @@ This configuration must NOT contain:
             "PDF utility",
 
             "merge PDF",
+
+            "split PDF",
+
+            "extract PDF pages",
 
             "combine PDF files"
 
@@ -128,13 +132,13 @@ This configuration must NOT contain:
             id: "organize",
             name: "Organize PDF",
             icon: "🗂️",
-            description: "Combine PDF files in the order you choose.",
+            description: "Combine PDFs or extract pages from PDF files.",
             order: 2,
-            tools: ["merge-pdf"]
+            tools: ["merge-pdf", "split-pdf"]
         }
     ];
 
-    const featuredTools = ["merge-pdf", "pdf-to-image", "image-to-pdf"];
+    const featuredTools = ["merge-pdf", "split-pdf", "pdf-to-image", "image-to-pdf"];
 
     /* ======================================================
        CONVERSION WORKFLOW DEFINITIONS
@@ -161,6 +165,28 @@ This configuration must NOT contain:
             multipleFiles: true,
 
             description: "Combine multiple PDF documents in the selected order."
+
+        },
+
+        {
+
+            id: "split-pdf",
+
+            name: "Split PDF",
+
+            direction: "split-pdf",
+
+            inputTypes: ["application/pdf"],
+
+            inputExtensions: [".pdf"],
+
+            outputType: "application/pdf",
+
+            outputExtension: ".pdf",
+
+            multipleFiles: false,
+
+            description: "Split every page or extract selected pages and ranges."
 
         },
 

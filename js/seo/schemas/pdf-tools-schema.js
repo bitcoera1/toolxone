@@ -23,10 +23,10 @@ version:"1.0.0",
     basic: {
 
         title:
-            "PDF Tools – Merge, Split & Convert PDF | ToolXone",
+            "PDF Tools – Merge, Split, Remove Pages & Convert PDF | ToolXone",
 
         description:
-            "Use ToolXone's free online PDF tools to merge and split PDFs, extract pages, convert PDF pages to images, and create PDFs from images.",
+            "Use ToolXone's free online PDF tools to merge and split PDFs, remove selected pages, convert PDF pages to images, and create PDFs from images.",
 
         keywords: [
 
@@ -59,6 +59,8 @@ version:"1.0.0",
             "merge PDF",
 
             "split PDF",
+
+            "remove PDF pages",
 
             "extract PDF pages",
 
@@ -104,10 +106,10 @@ version:"1.0.0",
     openGraph: {
 
         title:
-                "PDF Tools – Merge, Split and Convert PDFs Online | ToolXone",
+                "PDF Tools – Merge, Split, Remove Pages and Convert | ToolXone",
 
         description:
-                "Merge or split PDF files, extract selected pages, convert PDF pages to images and create PDFs from supported images with ToolXone.",
+                "Merge or split PDF files, remove selected pages, convert PDF pages to images and create PDFs from supported images with ToolXone.",
 
         type:
             "website",
@@ -144,10 +146,10 @@ version:"1.0.0",
             "@ToolXone",
 
         title:
-                "PDF Tools - Merge, Split and Convert PDFs | ToolXone",
+                "PDF Tools - Merge, Split, Remove Pages and Convert | ToolXone",
 
         description:
-                "Merge or split PDFs, extract page ranges, convert PDF pages to images, or turn supported images into PDFs with ToolXone.",
+                "Merge or split PDFs, remove selected pages, convert PDF pages to images, or turn supported images into PDFs with ToolXone.",
 
         image:
             "https://www.toolxone.com/images/toolxone-logo.jpg",
@@ -190,7 +192,7 @@ version:"1.0.0",
                 "https://www.toolxone.com/pdf-tools.html",
 
             description:
-                "A collection of practical online PDF tools for merging and splitting PDFs and converting between PDF documents and images."
+                "A collection of practical online PDF tools for merging, splitting and removing PDF pages, and converting between PDF documents and images."
 
         },
 

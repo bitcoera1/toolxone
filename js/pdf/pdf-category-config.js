@@ -57,11 +57,11 @@ This configuration must NOT contain:
         icon:
             "📄",
 
-            description:
-            "Online tools to merge and split PDFs, convert PDF pages to images, and convert images to PDF documents.",
+        description:
+            "Online tools to merge, split and remove PDF pages, and convert between PDFs and images.",
 
         shortDescription:
-            "Merge and split PDF files, and convert between PDFs and images online.",
+            "Merge, split and remove PDF pages, and convert between PDFs and images online.",
 
         theme:
             "pdf",
@@ -79,10 +79,10 @@ This configuration must NOT contain:
     const seo = {
 
         title:
-            "Free Online PDF Tools - Merge, Split & Convert | ToolXone",
+            "Free Online PDF Tools - Merge, Split, Remove Pages & Convert | ToolXone",
 
         description:
-            "Use ToolXone's free online tools to merge and split PDF files, extract pages, convert PDF pages to images, and create PDFs from images.",
+            "Use ToolXone's free online tools to merge and split PDFs, remove selected pages, convert PDF pages to images, and create PDFs from images.",
 
         keywords: [
 
@@ -105,6 +105,8 @@ This configuration must NOT contain:
             "merge PDF",
 
             "split PDF",
+
+            "remove PDF pages",
 
             "extract PDF pages",
 
@@ -134,11 +136,11 @@ This configuration must NOT contain:
             icon: "🗂️",
             description: "Combine PDFs or extract pages from PDF files.",
             order: 2,
-            tools: ["merge-pdf", "split-pdf"]
+            tools: ["merge-pdf", "split-pdf", "remove-pages-pdf"]
         }
     ];
 
-    const featuredTools = ["merge-pdf", "split-pdf", "pdf-to-image", "image-to-pdf"];
+    const featuredTools = ["merge-pdf", "split-pdf", "remove-pages-pdf", "pdf-to-image", "image-to-pdf"];
 
     /* ======================================================
        CONVERSION WORKFLOW DEFINITIONS
@@ -188,6 +190,18 @@ This configuration must NOT contain:
 
             description: "Split every page or extract selected pages and ranges."
 
+        },
+
+        {
+            id: "remove-pages-pdf",
+            name: "Remove Pages PDF",
+            direction: "remove-pages-pdf",
+            inputTypes: ["application/pdf"],
+            inputExtensions: [".pdf"],
+            outputType: "application/pdf",
+            outputExtension: ".pdf",
+            multipleFiles: false,
+            description: "Remove selected pages while keeping the remaining pages in order."
         },
 
         {

@@ -953,6 +953,23 @@ const ToolXoneToolsRegistry = [
         featured: true,
         newest: true,
         active: true
+    },
+
+    {
+        id: "remove-pages-pdf",
+        name: "Remove Pages PDF",
+        slug: "remove-pages-pdf",
+        type: "pdf",
+        category: "pdf",
+        categoryId: "pdf",
+        statisticsCategory: "pdf",
+        icon: "🗑️",
+        url: "remove-pages-pdf.html",
+        aliases: ["remove pdf pages", "delete pdf pages", "remove pages from pdf", "remove-pages-pdf"],
+        related: ["merge-pdf", "split-pdf", "pdf-to-image"],
+        featured: true,
+        newest: true,
+        active: true
     }
 
 ];

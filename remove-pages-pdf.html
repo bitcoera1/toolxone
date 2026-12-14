@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remove Pages from PDF Online | ToolXone</title>
+<meta name="description" content="Remove selected pages from a PDF in your browser. Review page thumbnails, choose pages or ranges, and download a revised PDF with ToolXone.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="ToolXone">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://www.toolxone.com/remove-pages-pdf.html">
+<meta property="og:title" content="Remove Pages from PDF Online | ToolXone">
+<meta property="og:description" content="Select PDF pages to remove and download a revised document, processed in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.toolxone.com/remove-pages-pdf.html">
+<meta property="og:image" content="https://www.toolxone.com/images/remove-pages-pdf.png">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Selected pages being removed from a PDF document">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remove Pages from PDF | ToolXone">
+<meta name="twitter:description" content="Choose PDF pages to remove and save the remaining pages as a new PDF.">
+<meta name="twitter:image" content="https://www.toolxone.com/images/remove-pages-pdf.png">
+<meta name="twitter:image:alt" content="Selected pages being removed from a PDF document">
+<link rel="icon" type="image/png" href="images/toolxone-favicon.png">
+<link rel="stylesheet" href="css/tools.css">
+<link rel="stylesheet" href="css/pdf/pdf-components.css">
+<link rel="stylesheet" href="css/pdf/pdf-workspace.css">
+<link rel="stylesheet" href="css/pdf/remove-pages-pdf.css">
+<link rel="stylesheet" href="css/tool-hero.css">
+<link rel="stylesheet" href="css/tool-article.css">
+<link rel="stylesheet" href="css/tool-faq.css">
+<link rel="stylesheet" href="css/tool-related.css">
+<link rel="stylesheet" href="css/tool-reviews.css">
+<link rel="stylesheet" href="css/tool-feedback.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3609883417414465" crossorigin="anonymous"></script>
+</head>
+<body data-tool="remove-pages-pdf" data-category="pdf">
+<header class="site-header">
+    <img src="images/toolxone-logo.jpg" alt="ToolXone Logo" class="site-logo">
+    <p>Free Online Calculators, Converters &amp; Utility Tools</p><p>Fast • Accurate • Free</p>
+</header>
+<div id="navbar"></div>
+<section id="toolHero" class="tx-hero-section"></section>
+<main class="remove-pages-pdf-page">
+    <header class="remove-pages-pdf-intro">
+        <span class="remove-pages-pdf-badge">🗂️ PDF ORGANIZER</span>
+        <h1>Remove Pages from PDF</h1>
+        <p>Choose pages to remove, review your selection, and download the remaining pages as a new PDF. Processing stays in this browser.</p>
+    </header>
+
+    <section class="remove-pages-pdf-workspace" aria-label="Remove Pages PDF workspace">
+        <div class="remove-pages-pdf-operations">
+            <h2>Choose a PDF</h2>
+            <p id="removePagesLimits" class="remove-pages-pdf-limits">One PDF · 50 MiB maximum · 300 pages maximum</p>
+            <div id="removePagesDrop" class="remove-pages-pdf-drop" role="region" aria-label="PDF upload area">
+                <span aria-hidden="true">📄</span>
+                <p>Drag and drop one PDF here</p><p class="remove-pages-pdf-or">or</p>
+                <button id="removePagesBrowse" class="remove-pages-pdf-button secondary" type="button">Choose PDF</button>
+                <input id="removePagesInput" type="file" accept="application/pdf,.pdf" hidden aria-describedby="removePagesLimits">
+            </div>
+            <p id="removePagesStatus" class="remove-pages-pdf-status" role="status" aria-live="polite">Choose a PDF to begin.</p>
+            <p id="removePagesError" class="remove-pages-pdf-error" role="alert" aria-live="assertive" hidden></p>
+
+            <section class="remove-pages-pdf-selection" aria-labelledby="removePagesSelectionHeading">
+                <h2 id="removePagesSelectionHeading">Pages to remove</h2>
+                <label for="removePagesRange">Page numbers and ranges</label>
+                <input id="removePagesRange" type="text" inputmode="text" autocomplete="off" placeholder="Example: 2, 4-6, 9" aria-describedby="removePagesRangeHelp removePagesSummary">
+                <p id="removePagesRangeHelp" class="remove-pages-pdf-range-help">Enter comma-separated page numbers or inclusive ranges. Each selected page will be removed.</p>
+                <div id="removePagesSummary" class="remove-pages-pdf-summary" aria-live="polite">No PDF selected.</div>
+            </section>
+            <div class="remove-pages-pdf-actions">
+                <button id="removePagesApply" class="remove-pages-pdf-button primary" type="button" disabled>Remove Selected Pages</button>
+                <button id="removePagesClear" class="remove-pages-pdf-button secondary" type="button" disabled>Clear PDF</button>
+            </div>
+            <section id="removePagesProgressPanel" class="remove-pages-pdf-progress-panel" aria-live="polite" hidden>
+                <h3 id="removePagesProgressTitle">Preparing revised PDF</h3>
+                <p id="removePagesProgressMessage">Starting page processing.</p>
+                <progress id="removePagesProgress" max="100" aria-label="PDF processing progress"></progress>
+                <button id="removePagesCancel" class="remove-pages-pdf-button secondary" type="button" hidden>Cancel safely</button>
+            </section>
+            <section id="removePagesResult" class="remove-pages-pdf-result" aria-live="polite" hidden>
+                <h3 id="removePagesResultHeading" tabindex="-1">Your revised PDF is ready</h3>
+                <p id="removePagesResultDetails"></p>
+                <a id="removePagesDownload" class="remove-pages-pdf-button primary" download>Download Revised PDF</a>
+            </section>
+        </div>
+
+        <section class="remove-pages-pdf-document" aria-labelledby="removePagesDocumentHeading">
+            <div class="remove-pages-pdf-document-heading">
+                <h2 id="removePagesDocumentHeading">Review pages</h2>
+                <span id="removePagesCount" aria-live="polite">No document loaded</span>
+            </div>
+            <p id="removePagesPreviewNote" class="remove-pages-pdf-preview-note">Select pages using the checkboxes or the page-range field. Page previews load as they enter view.</p>
+            <div id="removePagesPageGrid" class="remove-pages-pdf-page-grid" role="group" aria-label="PDF pages; select pages to remove">
+                <p id="removePagesEmpty">Page thumbnails will appear here after a PDF is loaded.</p>
+            </div>
+        </section>
+    </section>
+
+    <aside class="remove-pages-pdf-privacy">
+        <h2>Browser-based document processing</h2>
+        <p>Your selected PDF contents are processed in this browser and are not uploaded to ToolXone for page removal. The page loads PDF libraries from CDNs and may make separate requests for site functions such as analytics or advertising.</p>
+    </aside>
+</main>
+
+<section id="relatedTools" class="tool-related"></section>
+<section id="pdfInfo" class="tool-article" tabindex="-1"><!-- TOOLXONE:STATIC-ARTICLE:START remove-pages-pdf -->
+
+    <section class="tool-article">
+
+    <h1>How to Remove Pages from a PDF</h1>
+<p>Use ToolXone Remove Pages PDF to select individual pages or inclusive page ranges, review the selected and remaining counts, and save the pages you want to keep as a new PDF.</p>
+<h2>Select Pages to Remove</h2>
+<p>Choose page thumbnails or enter comma-separated page numbers and ranges, such as 2, 4-6, 9. The range field and thumbnail checkboxes stay synchronized. Duplicate, overlapping, reversed, and out-of-range selections are rejected.</p>
+<h2>Review and Create a Revised PDF</h2>
+<p>Review how many pages will be removed and how many will remain. The remaining pages are copied to a new PDF in their original order; the uploaded source file is not modified.</p>
+<h2>Limits and Unsupported Documents</h2>
+<p>The initial limits are 50 MiB per input, 300 pages, and 200 MiB for measured output. Browser memory and performance vary, so files within these limits may still fail. Empty, malformed, encrypted, and password-protected PDFs are not supported.</p>
+<h2>PDF Features in the New File</h2>
+<p>Remove Pages PDF creates a new document from the pages you keep. Bookmarks and outlines may not be preserved. Interactive forms and their behavior are not guaranteed to be preserved. Document metadata and attachments may not be retained. Annotations and links may not retain all functionality. Any existing digital signatures will no longer be valid after the PDF is modified and saved as a new document.</p>
+
+
+    </section>
+
+    <!-- TOOLXONE:STATIC-ARTICLE:END remove-pages-pdf --></section>
+<section id="pdfFAQ" class="tool-faq"></section>
+<section id="tool-reviews"></section>
+<section id="pdfFeedback"></section>
+<footer id="siteFooter"></footer>
+
+<script src="js/config.js"></script><script src="js/navbar.js"></script><script src="js/theme.js"></script><script src="js/search.js"></script><script src="js/tool-cards.js"></script><script src="js/tools.js"></script>
+<script src="js/backend/backend-config.js"></script><script src="js/backend/api-client.js"></script><script src="js/backend/statistics-api.js"></script><script src="js/backend/statistics-service.js"></script><script src="js/backend/analytics-api.js"></script><script src="js/backend/feedback-api.js"></script><script src="js/backend/tool-usage-api.js"></script><script src="js/backend/backend.js"></script>
+<script src="js/finance-components.js"></script><script src="js/config/tools-registry.js"></script>
+<script src="js/seo/schema-registry.js"></script><script src="js/seo/schemas/remove-pages-pdf-schema.js"></script><script src="js/seo/schema-engine.js"></script><script src="js/seo/meta-registry.js"></script><script src="js/seo/meta-engine.js"></script><script src="js/seo/seo-platform.js"></script>
+<script src="js/content/content-registry.js"></script><script src="js/content/article-loader.js"></script><script src="js/content/article-renderer.js"></script><script src="js/content/faq-loader.js"></script><script src="js/content/faq-renderer.js"></script><script src="js/content/related-loader.js"></script><script src="js/content/related-renderer.js"></script><script src="js/content/metadata-loader.js"></script><script src="js/content/metadata-renderer.js"></script><script src="js/content/hero-loader.js"></script><script src="js/content/hero-renderer.js"></script><script src="js/content/content-platform.js"></script><script src="js/content/content-data-pdf.js"></script><script src="js/content/content-integration-engine.js"></script>
+<script src="js/pdf/pdf-category-config.js"></script><script src="js/pdf/pdf-registry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="js/pdf/remove-pages-pdf.js"></script>
+<script>
+(function () {
+    "use strict";
+    if (window.ToolXoneHeroRenderer) ToolXoneHeroRenderer.render("remove-pages-pdf");
+    if (typeof renderToolReviews === "function") renderToolReviews("tool-reviews", "Remove Pages PDF");
+    if (typeof renderFinanceFeedback === "function") renderFinanceFeedback("pdfFeedback", "Remove Pages PDF");
+    if (window.ToolXoneSchemaRegistry && window.ToolXoneSchema) {
+        const pageSchema = ToolXoneSchemaRegistry.get("RemovePagesPDF");
+        if (pageSchema) {
+            ToolXoneSchema.render(pageSchema.schema);
+            if (window.ToolXoneMeta) ToolXoneMeta.render(pageSchema.meta);
+        }
+    }
+})();
+</script>
+<script src="js/footer.js"></script><script src="js/app.js"></script>
+<script>(function(s){s.dataset.zone='12256017',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</body>
+</html>

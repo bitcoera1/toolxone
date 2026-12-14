@@ -24,7 +24,7 @@ const ToolXonePDFRegistry = Object.freeze({
     category: {
         id: "pdf",
         name: "PDF Tools",
-        description: "Free online tools to merge and split PDFs and convert between PDFs and images."
+        description: "Free online tools to merge, split and remove PDF pages, and convert between PDFs and images."
     },
 
     tools: {
@@ -58,6 +58,14 @@ const ToolXonePDFRegistry = Object.freeze({
             name: "Split PDF",
             file: "split-pdf.html",
             engine: "split-pdf.js",
+            status: "active"
+        },
+
+        removePagesPdf: {
+            id: "remove-pages-pdf",
+            name: "Remove Pages PDF",
+            file: "remove-pages-pdf.html",
+            engine: "remove-pages-pdf.js",
             status: "active"
         }
 

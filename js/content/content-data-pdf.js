@@ -18,6 +18,7 @@ RESPONSIBILITY
 CURRENT CONTENT
 ----------------------------------------------------------
 - PDF Tools Hub
+- Remove Pages PDF
 - PDF to Image
 - Image to PDF
 
@@ -80,7 +81,7 @@ SEO schema architecture remains in:
                 "Complete Guide to ToolXone PDF Tools",
 
             introduction:
-                "PDF files are part of everyday office work, education, business communication and document sharing. ToolXone currently offers Merge PDF, Split PDF, PDF to Image and Image to PDF.",
+                "PDF files are part of everyday office work, education, business communication and document sharing. ToolXone currently offers Merge PDF, Split PDF, Remove Pages PDF, PDF to Image and Image to PDF.",
 
             sections: [
 
@@ -90,7 +91,7 @@ SEO schema architecture remains in:
                         "What Are PDF Tools?",
 
                     content:
-                    "ToolXone's current PDF tools combine PDF documents, split or extract pages, convert PDF pages into images and create PDF documents from supported images."
+                    "ToolXone's current PDF tools combine PDF documents, split or extract pages, remove selected pages, convert PDF pages into images and create PDF documents from supported images."
 
                 },
 
@@ -110,7 +111,7 @@ SEO schema architecture remains in:
                         "Merge PDF Documents",
 
                     content:
-                        "Use Merge PDF to combine multiple supported PDF documents in the order you choose. Use Split PDF to create one file per page or extract selected page ranges."
+                    "Use Merge PDF to combine supported documents, Split PDF to create files from pages or ranges, and Remove Pages PDF to create a copy without selected pages."
 
                 },
 
@@ -120,7 +121,7 @@ SEO schema architecture remains in:
                         "Why Use ToolXone PDF Tools?",
 
                     content:
-                        "ToolXone brings PDF merging and splitting, PDF-to-image conversion and image-to-PDF conversion together in one place."
+                    "ToolXone brings PDF merging, splitting and page removal, PDF-to-image conversion and image-to-PDF conversion together in one place."
 
                 },
 
@@ -130,7 +131,7 @@ SEO schema architecture remains in:
                         "PDF Tools for Everyday Work",
 
                     content:
-                        "Merge or split documents, convert PDF pages into images for previews and sharing, or turn scans and photographs into PDFs."
+                    "Merge, split or remove PDF pages, convert PDF pages into images for sharing, or turn scans and photographs into PDFs."
 
                 }
 
@@ -165,7 +166,7 @@ SEO schema architecture remains in:
                     "What are PDF tools?",
 
                 answer:
-                    "ToolXone currently provides Merge PDF, Split PDF, PDF to Image and Image to PDF."
+                    "ToolXone currently provides Merge PDF, Split PDF, Remove Pages PDF, PDF to Image and Image to PDF."
 
             },
 
@@ -215,7 +216,7 @@ SEO schema architecture remains in:
                     "What PDF tasks can ToolXone support?",
 
                 answer:
-                    "You can merge or split PDF files, extract selected pages, convert PDF pages into JPG, PNG or WebP images, and convert supported images into PDF documents."
+                    "You can merge or split PDF files, remove selected pages, convert PDF pages into JPG, PNG or WebP images, and convert supported images into PDF documents."
 
             },
 
@@ -316,6 +317,13 @@ SEO schema architecture remains in:
 
             },
 
+            {
+                icon: "🗑️",
+                title: "Remove Pages PDF",
+                description: "Remove selected pages and save the remaining PDF pages in order.",
+                url: "remove-pages-pdf.html"
+            },
+
         ]
 
     );
@@ -343,10 +351,10 @@ SEO schema architecture remains in:
                 "Free Online PDF Tools",
 
             subtitle:
-                "Merge, Split and Convert PDF Files",
+                "Merge, Split, Remove Pages and Convert PDFs",
 
             description:
-                "Merge or split PDF documents, convert PDF pages to images and create PDFs from supported images.",
+                "Merge, split or remove PDF pages, convert PDF pages to images and create PDFs from supported images.",
 
             badge:
                 "PDF TOOLS",
@@ -366,6 +374,8 @@ SEO schema architecture remains in:
 
                 "Split PDF",
 
+                "Remove Pages PDF",
+
                 "PDF to Image",
                 "Image to PDF",
                 "JPG, PNG & WebP",
@@ -379,7 +389,7 @@ SEO schema architecture remains in:
                     "2 PDF Categories",
 
                 workflows:
-                "4 Available",
+                "5 Available",
 
                 availability:
                     "24/7",
@@ -406,7 +416,7 @@ SEO schema architecture remains in:
                         </strong>
 
                         <span>
-                Merge PDF • Split PDF • PDF to Image • Image to PDF
+                Merge PDF • Split PDF • Remove Pages PDF • PDF to Image • Image to PDF
                         </span>
 
                     </div>
@@ -452,10 +462,10 @@ SEO schema architecture remains in:
                 "2026-08-22",
 
             title:
-                "Free Online PDF Tools - Merge, Split & Convert PDF | ToolXone",
+                "Free Online PDF Tools - Merge, Split, Remove Pages & Convert | ToolXone",
 
             description:
-                "Use ToolXone to merge or split PDF files, extract selected pages, convert PDF pages to images, and convert images to PDF.",
+                "Use ToolXone to merge or split PDF files, remove selected pages, convert PDF pages to images, and convert images to PDF.",
 
             keywords: [
 
@@ -1378,7 +1388,8 @@ preview: `
     window.ToolXoneContentRegistry.register("related", "merge-pdf", [
         { icon: "🖼️", title: "PDF to Image", description: "Convert PDF pages to JPG, PNG or WebP images.", url: "pdf-to-image.html" },
         { icon: "📄", title: "Image to PDF", description: "Convert JPG, PNG and WebP images into PDF documents.", url: "image-to-pdf.html" },
-        { icon: "✂️", title: "Split PDF", description: "Split every page or extract selected pages and ranges.", url: "split-pdf.html" }
+        { icon: "✂️", title: "Split PDF", description: "Split every page or extract selected pages and ranges.", url: "split-pdf.html" },
+        { icon: "🗑️", title: "Remove Pages PDF", description: "Remove selected pages and keep the remaining pages in order.", url: "remove-pages-pdf.html" }
     ]);
 
     window.ToolXoneContentRegistry.register("hero", "merge-pdf", {
@@ -1426,6 +1437,7 @@ preview: `
 
     window.ToolXoneContentRegistry.register("related", "split-pdf", [
         { icon: "📑", title: "Merge PDF", description: "Combine PDF documents in the order you choose.", url: "merge-pdf.html" },
+        { icon: "🗑️", title: "Remove Pages PDF", description: "Remove selected pages and keep the remaining pages in order.", url: "remove-pages-pdf.html" },
         { icon: "🖼️", title: "PDF to Image", description: "Convert PDF pages to JPG, PNG or WebP images.", url: "pdf-to-image.html" },
         { icon: "📄", title: "Image to PDF", description: "Convert JPG, PNG and WebP images into PDF documents.", url: "image-to-pdf.html" }
     ]);
@@ -1452,6 +1464,53 @@ preview: `
         description: "Split every PDF page into a separate file or extract selected pages and ranges in your browser with ToolXone Split PDF.",
         keywords: ["split PDF", "extract PDF pages", "split PDF pages", "PDF page extractor", "split PDF online"],
         canonical: "https://www.toolxone.com/split-pdf.html", robots: "index,follow", author: "ToolXone"
+    });
+
+    window.ToolXoneContentRegistry.register("articles", "remove-pages-pdf", {
+        title: "How to Remove Pages from a PDF",
+        introduction: "Use ToolXone Remove Pages PDF to select individual pages or inclusive page ranges, review the selected and remaining counts, and save the pages you want to keep as a new PDF.",
+        sections: [
+            { heading: "Select Pages to Remove", content: "Choose page thumbnails or enter comma-separated page numbers and ranges, such as 2, 4-6, 9. The range field and thumbnail checkboxes stay synchronized. Duplicate, overlapping, reversed, and out-of-range selections are rejected." },
+            { heading: "Review and Create a Revised PDF", content: "Review how many pages will be removed and how many will remain. The remaining pages are copied to a new PDF in their original order; the uploaded source file is not modified." },
+            { heading: "Limits and Unsupported Documents", content: "The initial limits are 50 MiB per input, 300 pages, and 200 MiB for measured output. Browser memory and performance vary, so files within these limits may still fail. Empty, malformed, encrypted, and password-protected PDFs are not supported." },
+            { heading: "PDF Features in the New File", content: "Remove Pages PDF creates a new document from the pages you keep. Bookmarks and outlines may not be preserved. Interactive forms and their behavior are not guaranteed to be preserved. Document metadata and attachments may not be retained. Annotations and links may not retain all functionality. Any existing digital signatures will no longer be valid after the PDF is modified and saved as a new document." }
+        ]
+    });
+    window.ToolXoneContentRegistry.register("faq", "remove-pages-pdf", [
+        { question: "How do I remove pages from a PDF?", answer: "Choose one valid PDF, select pages using their checkboxes or the page-range field, review the remaining page count, and choose Remove Selected Pages. The tool creates a new PDF with the other pages in their original order." },
+        { question: "Can I remove a page range?", answer: "Yes. Enter page numbers or inclusive ranges separated by commas, such as 2, 4-6, 9. Duplicate or overlapping selections are rejected." },
+        { question: "Can I remove every page?", answer: "No. At least one page must remain in the revised PDF." },
+        { question: "What are the file and page limits?", answer: "The initial limits are one PDF up to 50 MiB, 300 pages, and a measured output size up to 200 MiB. Browser memory and performance vary, so these limits do not guarantee that every file can be processed." },
+        { question: "Are my PDF contents uploaded?", answer: "The selected PDF is processed in this browser and is not uploaded to ToolXone for page removal. The page loads PDF libraries from CDNs and may make separate requests for site functions such as analytics or advertising." },
+        { question: "Will bookmarks, forms, and other PDF features be preserved?", answer: "This tool creates a new PDF from the pages you keep. Bookmarks and outlines may not be preserved; interactive forms and their behavior are not guaranteed. Document metadata and attachments may not be retained, and annotations or links may not keep all functionality. Existing digital signatures will no longer be valid after the PDF is modified and saved as a new document." },
+        { question: "Can I remove pages from an encrypted PDF?", answer: "No. Encrypted and password-protected PDFs are not supported. This tool does not attempt to bypass document protection." }
+    ]);
+    window.ToolXoneContentRegistry.register("related", "remove-pages-pdf", [
+        { icon: "✂️", title: "Split PDF", description: "Create PDFs from every page or selected page ranges.", url: "split-pdf.html" },
+        { icon: "📑", title: "Merge PDF", description: "Combine PDF documents in the order you choose.", url: "merge-pdf.html" },
+        { icon: "🖼️", title: "PDF to Image", description: "Convert PDF pages to JPG, PNG or WebP images.", url: "pdf-to-image.html" }
+    ]);
+    window.ToolXoneContentRegistry.register("hero", "remove-pages-pdf", {
+        title: "Remove Pages from PDF",
+        subtitle: "Select Pages and Save a Revised PDF",
+        description: "Choose pages or ranges to remove, review your selection, and create a new PDF in your browser.",
+        badge: "PDF ORGANIZER", category: "PDF Tools", difficulty: "Easy", icon: "🗑️",
+        highlights: ["Select Pages or Ranges", "Review Remaining Pages", "Preserve Original Order", "Browser Processing"],
+        statistics: { functions: "2", accuracy: "Page-checked", availability: "24/7", price: "Free" },
+        preview: {
+            image: {
+                src: "images/remove-pages-pdf.png",
+                alt: "Selected pages being removed from a PDF document"
+            }
+        },
+        cta: { primary: "Choose PDF", secondary: "Learn More" }
+    });
+    window.ToolXoneContentRegistry.register("metadata", "remove-pages-pdf", {
+        lastUpdated: "2026-12-13",
+        title: "Remove Pages from PDF Online | ToolXone",
+        description: "Remove selected pages or ranges from a PDF in your browser and download the remaining pages as a new document.",
+        keywords: ["remove PDF pages", "delete pages from PDF", "remove pages from PDF online"],
+        canonical: "https://www.toolxone.com/remove-pages-pdf.html", robots: "index,follow", author: "ToolXone"
     });
 
 
